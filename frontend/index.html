@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Аналитика продаж</title>
+    <link rel="stylesheet" href="/styles.css?v=2" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <section class="workspace" aria-labelledby="page-title">
+        <header class="workspace-header">
+          <div>
+            <h1 id="page-title">Аналитика продаж</h1>
+            <p>
+              Построение графиков по подготовленным данным сервиса аналитики
+              интернет-магазина.
+            </p>
+          </div>
+          <div class="status-chip" id="service-status">Проверка сервиса</div>
+        </header>
+
+        <div class="layout">
+          <form class="control-panel" id="chart-form">
+            <div class="field-row">
+              <label for="period-from">Начало периода</label>
+              <input id="period-from" name="period_from" type="date" value="2026-01-01" required />
+            </div>
+
+            <div class="field-row">
+              <label for="period-to">Конец периода</label>
+              <input id="period-to" name="period_to" type="date" value="2026-03-31" required />
+            </div>
+
+            <div class="field-row">
+              <label for="metric">Показатель</label>
+              <select id="metric" name="metric" required>
+                <option value="revenue">Выручка</option>
+                <option value="orders_count">Количество заказов</option>
+                <option value="average_check">Средний чек</option>
+                <option value="cancelled_orders">Отмененные заказы</option>
+              </select>
+            </div>
+
+            <div class="field-row">
+              <label for="group-by">Группировка</label>
+              <select id="group-by" name="group_by" required>
+                <option value="month">По месяцам</option>
+                <option value="week">По неделям</option>
+                <option value="day">По дням</option>
+                <option value="category">По категориям</option>
+              </select>
+            </div>
+
+            <div class="field-row">
+              <label for="category">Категория</label>
+              <select id="category" name="category">
+                <option value="all">Все категории</option>
+                <option value="electronics">Электроника</option>
+                <option value="books">Книги</option>
+                <option value="home">Дом и быт</option>
+                <option value="sports">Спорт</option>
+                <option value="beauty">Красота</option>
+              </select>
+            </div>
+
+            <div class="field-row">
+              <label for="chart-type">Тип графика</label>
+              <select id="chart-type" name="chart_type" required>
+                <option value="bar">Столбчатая диаграмма</option>
+                <option value="line">Линейный график</option>
+                <option value="pie">Круговая диаграмма</option>
+              </select>
+            </div>
+
+            <button class="primary-action" id="submit-button" type="submit">
+              Построить график
+            </button>
+          </form>
+
+          <section class="result-panel" aria-live="polite">
+            <div class="result-header">
+              <div>
+                <h2>Результат визуализации</h2>
+                <p id="result-summary">Выберите параметры и отправьте запрос.</p>
+              </div>
+              <span id="result-count">0 точек</span>
+            </div>
+
+            <div class="message" id="message" hidden></div>
+
+            <div class="chart-frame" id="chart-frame">
+              <div class="empty-state" id="empty-state">
+                График появится здесь после успешного ответа сервисов.
+              </div>
+              <img id="chart-image" alt="Построенный график аналитики продаж" hidden />
+            </div>
+
+            <div class="data-table-wrap">
+              <table id="data-table">
+                <thead>
+                  <tr>
+                    <th>Подпись</th>
+                    <th>Значение</th>
+                  </tr>
+                </thead>
+                <tbody></tbody>
+              </table>
+            </div>
+          </section>
+        </div>
+      </section>
+    </main>
+    <script src="/app.js?v=2" defer></script>
+  </body>
+</html>

@@ -1,0 +1,1 @@
+"""Chart rendering service package."""

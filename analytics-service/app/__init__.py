@@ -1,0 +1,1 @@
+"""Sales analytics service package."""
